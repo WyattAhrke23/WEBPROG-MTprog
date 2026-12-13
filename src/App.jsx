@@ -5,6 +5,7 @@ import About from './pages/About.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
 import GalleryPage from './pages/GalleryPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
+import About from './pages/About.jsx'
 
 export default function App() {
   return (
