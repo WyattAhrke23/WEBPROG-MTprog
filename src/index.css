@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ===== Your original tokens, unchanged ===== */
+:root {
+  --bg: #fcf1d0; --surface: #fffae8; --text: #010736; --muted: #30497d;
+  --line: #010736; --shadow: #010736; --banner: #30497d; --banner-text: #fcf1d0;
+  --accent: #f2842f; --accent-text: #010736; --btn-shadow: #010736;
+  --chip-bg: #010736; --chip-text: #fcf1d0;
+  --link: #22396f; --link-visited: #5b3f8c; --link-active: #b5470a;
+  --focus: #22396f; --error: #b3261e; --grid: rgba(1, 7, 54, 0.07);
+}
+[data-theme='dark'] {
+  --bg: #010736; --surface: #0d1c42; --text: #fcf1d0; --muted: #b8c4e0;
+  --line: #fcf1d0; --shadow: #455b8a; --banner: #22396f; --btn-shadow: #fcf1d0;
+  --chip-bg: #fcf1d0; --chip-text: #010736;
+  --link: #ffb070; --link-visited: #c7b3ea; --link-active: #ffd3ad;
+  --focus: #f2842f; --error: #ff9b8a; --grid: rgba(252, 241, 208, 0.05);
+}
+
+/* ===== Expose tokens as Tailwind utilities (bg-surface, text-ink, border-line...) ===== */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-banner: var(--banner);
+  --color-banner-text: var(--banner-text);
+  --color-accent: var(--accent);
+  --color-chip: var(--chip-bg);
+  --color-chip-text: var(--chip-text);
+  --color-error: var(--error);
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-body: 'Archivo', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, Consolas, monospace;
+  --shadow-brutal: 6px 6px 0 var(--shadow);
+  --shadow-brutal-lg: 10px 10px 0 var(--shadow);
+}
+
+@layer base {
+  body {
+    @apply font-body bg-bg text-ink leading-relaxed;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  #root { @apply flex min-h-screen flex-col; }
+  h1, h2, h3 { @apply font-display font-normal uppercase leading-[1.05]; }
+  a { color: var(--link); }
+  a:visited { color: var(--link-visited); }
+  a:active { color: var(--link-active); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
