@@ -1,6 +1,6 @@
 import Button from './Button.jsx'
 
-export default function ProjectCard({ title, category, course, desc, tags, image, imageAlt, link, onOpen }) {
+export default function ProjectCard({ title, category, course, desc, tags, image, imageAlt, link, repo, onOpen }) {
   return (
     <li className="flex flex-col border-[3px] border-line bg-surface shadow-brutal">
       {image && (
@@ -24,10 +24,11 @@ export default function ProjectCard({ title, category, course, desc, tags, image
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
           <Button variant="dark" onClick={onOpen} aria-label={`View details: ${title}`}>Details</Button>
           {link ? (
-            <a href={link} target="_blank" rel="noreferrer" className="text-sm font-bold">Open project</a>
+            <a href={link} target="_blank" rel="noreferrer" className="text-sm font-bold">Live site</a>
           ) : (
             <span className="font-mono text-xs text-muted">Not published yet</span>
           )}
+          {repo && <a href={repo} target="_blank" rel="noreferrer" className="text-sm font-bold">Source</a>}
         </div>
       </div>
     </li>

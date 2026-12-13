@@ -8,7 +8,7 @@ export default function ProjectModal({ project, onClose }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const { title, category, course, desc, tags, image, imageAlt, link } = project
+  const { title, category, course, desc, tags, image, imageAlt, link, repo } = project
   return (
     <div
       className="fixed inset-0 z-50 grid place-items-center bg-[rgba(1,7,54,0.94)] p-4"
@@ -22,7 +22,8 @@ export default function ProjectModal({ project, onClose }) {
         <p className="mb-3">{desc}</p>
         <p className="mb-4 font-mono text-sm">Built with: {tags.join(', ')}</p>
         <div className="flex flex-wrap gap-3">
-          {link && <Button href={link} target="_blank" rel="noreferrer">Open project</Button>}
+          {link && <Button href={link} target="_blank" rel="noreferrer">Live site</Button>}
+          {repo && <Button href={repo} target="_blank" rel="noreferrer">Source code</Button>}
           <Button onClick={onClose}>Close</Button>
         </div>
       </div>

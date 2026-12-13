@@ -4,11 +4,14 @@ const base = import.meta.env.BASE_URL
 // `course` is optional: shows a USERDES / WebProg label on the card.
 export const projects = [
   { id: 1, title: 'VYATT', category: 'E-commerce',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    course: 'USERDES + WebProg',
-    desc: 'An online store for authenticated vintage leather shoes, with a warm editorial look, a browse page, accounts and a cart.',
-    image: `${base}img/projects/vyatt.jpg`, imageAlt: 'VYATT homepage with vintage leather boots and the headline "Good shoes. Better stories."',
-  },
+  course: 'USERDES + WebProg',
+  tags: ['React', 'Vite', 'CSS'],
+  desc: 'An online store for authenticated vintage leather shoes, with a warm editorial look, a browse page, accounts and a cart.',
+  image: `${base}img/projects/vyatt.jpg`,
+  imageAlt: 'VYATT homepage with vintage leather boots and the headline "Good shoes. Better stories."',
+  link: 'https://wyattahrke23.github.io/vyatt/',
+  repo: 'https://github.com/WyattAhrke23/vyatt' }
+  ,
   { id: 2, title: 'The Teyvat Journal', category: 'Content site',
     tags: ['HTML', 'CSS', 'JavaScript'],
     course: 'WebProg',
